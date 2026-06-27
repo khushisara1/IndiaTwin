@@ -1,0 +1,20 @@
+# Environments
+venv/
+env/
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Data and Models (Keeps your repo lightweight)
+data/raw/
+data/processed/
+models/
+
+# Streamlit specifics (Don't expose secrets!)
+.streamlit/secrets.toml
+
+# OS generated files
+.DS_Store
+Thumbs.db

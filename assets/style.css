@@ -1,0 +1,508 @@
+/* ============================================================
+   ClimaTwin India — ISRO Mission Control Theme
+   Font: Space Grotesk (headings) + Inter (body/data)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── 1. Design Tokens ───────────────────────────────────────── */
+:root {
+    --bg-base:        #080E1E;   /* deep space — main background  */
+    --bg-surface:     #0D1526;   /* cards, sidebar                */
+    --bg-elevated:    #121E35;   /* hover states, input fields    */
+    --bg-overlay:     #1A2840;   /* modals, tooltips              */
+
+    --isro-blue:      #0B3D91;   /* ISRO primary brand blue       */
+    --isro-blue-mid:  #1557CC;   /* buttons, active borders       */
+    --cyan:           #00B4D8;   /* data highlights, scan line    */
+    --cyan-dim:       #007A9A;   /* muted data labels             */
+
+    --alert-red:      #FF4444;   /* heavy rain / extreme alerts   */
+    --alert-orange:   #FF6B35;   /* heatwave / warnings           */
+    --alert-yellow:   #F5A623;   /* watch / caution               */
+    --safe-green:     #2ECC71;   /* normal / healthy states       */
+
+    --text-primary:   #E8EEF8;   /* main text                     */
+    --text-secondary: #8BA0C0;   /* labels, captions              */
+    --text-muted:     #4A6080;   /* disabled, placeholders        */
+    --text-data:      #00B4D8;   /* live numbers, readings        */
+
+    --border-dim:     rgba(0, 180, 216, 0.12);
+    --border-bright:  rgba(0, 180, 216, 0.35);
+    --glow-blue:      0 0 20px rgba(11, 61, 145, 0.4);
+    --glow-cyan:      0 0 12px rgba(0, 180, 216, 0.25);
+
+    --radius-sm:      6px;
+    --radius-md:      10px;
+    --radius-lg:      14px;
+}
+
+/* ── 2. Global Reset & Base ─────────────────────────────────── */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-base) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Remove Streamlit chrome */
+#MainMenu          { visibility: hidden; }
+footer             { visibility: hidden; }
+header             { visibility: hidden; }
+.stDeployButton    { display: none; }
+
+/* Main content area */
+.block-container {
+    padding: 1.2rem 1.8rem 1rem 1.8rem !important;
+    max-width: 100% !important;
+}
+
+/* ── 3. Sidebar — Mission Control Panel ─────────────────────── */
+[data-testid="stSidebar"] {
+    background: var(--bg-surface) !important;
+    border-right: 1px solid var(--border-dim) !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+}
+
+[data-testid="stSidebar"]::before {
+    content: "";
+    display: block;
+    height: 2px;
+    background: linear-gradient(90deg, var(--isro-blue), var(--cyan), transparent);
+    margin-bottom: 4px;
+}
+
+[data-testid="stSidebarContent"] {
+    padding: 1rem 1rem !important;
+}
+
+/* Sidebar headings */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: var(--text-primary) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] .stMarkdown {
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.6 !important;
+}
+
+/* Sidebar divider */
+[data-testid="stSidebar"] hr {
+    border: none !important;
+    border-top: 1px solid var(--border-dim) !important;
+    margin: 10px 0 !important;
+}
+
+/* ── 4. Page & Section Headings ─────────────────────────────── */
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: 22px !important; font-weight: 700 !important; }
+h2 { font-size: 17px !important; font-weight: 600 !important; }
+h3 { font-size: 14px !important; font-weight: 600 !important;
+     text-transform: uppercase; letter-spacing: 0.06em;
+     color: var(--text-secondary) !important; }
+
+/* Eyebrow label style (use with st.caption) */
+[data-testid="stCaptionContainer"] p {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 10px !important;
+    color: var(--cyan-dim) !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ── 5. Metric Cards ────────────────────────────────────────── */
+[data-testid="stMetric"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-top: 2px solid var(--isro-blue-mid) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 14px 16px !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: var(--border-bright) !important;
+    box-shadow: var(--glow-cyan);
+}
+
+[data-testid="stMetricLabel"] p {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 10px !important;
+    color: var(--text-secondary) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--text-data) !important;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 11px !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* ── 6. Tabs ────────────────────────────────────────────────── */
+[data-testid="stTabs"] {
+    border-bottom: 1px solid var(--border-dim) !important;
+    gap: 0 !important;
+}
+
+[data-testid="stTabs"] button {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    border-radius: 0 !important;
+    padding: 10px 18px !important;
+    border-bottom: 2px solid transparent !important;
+    background: transparent !important;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+[data-testid="stTabs"] button:hover {
+    color: var(--text-secondary) !important;
+    background: rgba(0, 180, 216, 0.05) !important;
+}
+
+[data-testid="stTabs"] button[aria-selected="true"] {
+    color: var(--cyan) !important;
+    border-bottom: 2px solid var(--cyan) !important;
+    background: transparent !important;
+}
+
+/* Tab content area */
+[data-testid="stTabsContent"] {
+    padding-top: 1rem !important;
+}
+
+/* ── 7. Buttons ─────────────────────────────────────────────── */
+.stButton > button {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    background: var(--isro-blue-mid) !important;
+    color: #fff !important;
+    border: 1px solid rgba(21, 87, 204, 0.5) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 8px 20px !important;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.stButton > button:hover {
+    background: var(--isro-blue) !important;
+    box-shadow: var(--glow-blue) !important;
+    transform: translateY(-1px);
+    border-color: var(--cyan) !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0px);
+}
+
+/* ── 8. Sliders (What-If panel) ─────────────────────────────── */
+[data-testid="stSlider"] > div > div > div > div {
+    background: var(--isro-blue-mid) !important;
+}
+
+[data-testid="stSlider"] [data-testid="stThumbValue"] {
+    background: var(--cyan) !important;
+    color: #000 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    border-radius: 4px !important;
+    padding: 2px 6px !important;
+}
+
+/* Track */
+[data-testid="stSlider"] > div > div {
+    background: var(--bg-elevated) !important;
+}
+
+/* Labels */
+[data-testid="stSlider"] label {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+/* ── 9. Selectbox & Dropdowns ───────────────────────────────── */
+[data-testid="stSelectbox"] > div > div {
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+}
+
+[data-testid="stSelectbox"] > div > div:focus-within {
+    border-color: var(--cyan) !important;
+    box-shadow: var(--glow-cyan) !important;
+}
+
+/* ── 10. Radio Buttons ──────────────────────────────────────── */
+[data-testid="stRadio"] label {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stRadio"] [aria-checked="true"] + div {
+    color: var(--cyan) !important;
+    font-weight: 500 !important;
+}
+
+/* ── 11. Alert / Info / Warning / Error Boxes ───────────────── */
+[data-testid="stAlert"] {
+    border-radius: var(--radius-md) !important;
+    border-left-width: 3px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+}
+
+/* Info */
+.stAlert[data-baseweb="notification"][kind="info"] {
+    background: rgba(0, 180, 216, 0.08) !important;
+    border-left-color: var(--cyan) !important;
+}
+
+/* Warning */
+.stAlert[data-baseweb="notification"][kind="warning"] {
+    background: rgba(245, 166, 35, 0.08) !important;
+    border-left-color: var(--alert-yellow) !important;
+}
+
+/* Error */
+.stAlert[data-baseweb="notification"][kind="error"] {
+    background: rgba(255, 68, 68, 0.08) !important;
+    border-left-color: var(--alert-red) !important;
+}
+
+/* Success */
+.stAlert[data-baseweb="notification"][kind="success"] {
+    background: rgba(46, 204, 113, 0.08) !important;
+    border-left-color: var(--safe-green) !important;
+}
+
+/* ── 12. DataFrames / Tables ────────────────────────────────── */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border-dim) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
+}
+
+/* Table header */
+[data-testid="stDataFrame"] thead th {
+    background: var(--bg-elevated) !important;
+    color: var(--text-secondary) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    border-bottom: 1px solid var(--border-bright) !important;
+    padding: 10px 12px !important;
+}
+
+/* Table rows */
+[data-testid="stDataFrame"] tbody td {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid var(--border-dim) !important;
+    padding: 9px 12px !important;
+}
+
+[data-testid="stDataFrame"] tbody tr:hover td {
+    background: var(--bg-elevated) !important;
+}
+
+/* ── 13. Progress Bars ──────────────────────────────────────── */
+[data-testid="stProgress"] > div > div {
+    background: var(--bg-elevated) !important;
+    border-radius: 4px !important;
+}
+
+[data-testid="stProgress"] > div > div > div {
+    background: linear-gradient(90deg, var(--isro-blue-mid), var(--cyan)) !important;
+    border-radius: 4px !important;
+}
+
+/* ── 14. Expander ───────────────────────────────────────────── */
+[data-testid="stExpander"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    padding: 12px 16px !important;
+    background: var(--bg-elevated) !important;
+}
+
+[data-testid="stExpander"] summary:hover {
+    color: var(--text-primary) !important;
+    background: var(--bg-overlay) !important;
+}
+
+/* ── 15. Columns gap ────────────────────────────────────────── */
+[data-testid="column"] {
+    padding: 0 6px !important;
+}
+
+/* ── 16. Plotly Charts — dark background ────────────────────── */
+.js-plotly-plot .plotly .bg {
+    fill: var(--bg-surface) !important;
+}
+
+/* ── 17. Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--bg-overlay); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan-dim); }
+
+/* ── 18. Signature Element — Scan Line Animation ────────────── */
+/* Apply class="scan-header" to your top HTML component */
+.scan-header {
+    position: relative;
+    overflow: hidden;
+}
+
+.scan-header::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 180, 216, 0.08),
+        rgba(0, 180, 216, 0.18),
+        rgba(0, 180, 216, 0.08),
+        transparent
+    );
+    animation: scanline 2.2s ease-out 0.3s 1 forwards;
+}
+
+@keyframes scanline {
+    0%   { left: -60%; }
+    100% { left: 110%; }
+}
+
+/* ── 19. Custom Utility Classes (use via st.markdown HTML) ──── */
+
+/* Mission panel card */
+.ct-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-dim);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+}
+.ct-card:hover { border-color: var(--border-bright); }
+
+/* Data readout — monospace number display */
+.ct-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--cyan);
+    line-height: 1;
+}
+
+/* Status dot */
+.ct-dot-live   { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--safe-green);margin-right:6px;animation:pulse-green 2s infinite; }
+.ct-dot-warn   { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--alert-yellow);margin-right:6px; }
+.ct-dot-err    { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--alert-red);margin-right:6px;animation:pulse-red 1.5s infinite; }
+.ct-dot-off    { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--text-muted);margin-right:6px; }
+
+@keyframes pulse-green {
+    0%,100% { box-shadow: 0 0 0 0 rgba(46,204,113,0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(46,204,113,0); }
+}
+@keyframes pulse-red {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,68,68,0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(255,68,68,0); }
+}
+
+/* Alert badge */
+.ct-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.ct-badge-red    { background: rgba(255,68,68,0.15);    color: var(--alert-red);    border: 1px solid rgba(255,68,68,0.3); }
+.ct-badge-orange { background: rgba(255,107,53,0.15);   color: var(--alert-orange); border: 1px solid rgba(255,107,53,0.3); }
+.ct-badge-yellow { background: rgba(245,166,35,0.15);   color: var(--alert-yellow); border: 1px solid rgba(245,166,35,0.3); }
+.ct-badge-green  { background: rgba(46,204,113,0.12);   color: var(--safe-green);   border: 1px solid rgba(46,204,113,0.3); }
+.ct-badge-cyan   { background: rgba(0,180,216,0.12);    color: var(--cyan);         border: 1px solid rgba(0,180,216,0.3); }
+
+/* Section divider with label */
+.ct-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.ct-divider::before,
+.ct-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-dim);
+}
+
+/* Impact metric for What-If tab */
+.ct-impact {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-dim);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    text-align: center;
+}
+.ct-impact-icon  { font-size: 22px; margin-bottom: 6px; }
+.ct-impact-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+.ct-impact-value { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; }
+.ct-impact-sub   { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.ct-impact.danger { border-top: 2px solid var(--alert-red); }
+.ct-impact.danger .ct-impact-value { color: var(--alert-red); }
+.ct-impact.warn   { border-top: 2px solid var(--alert-yellow); }
+.ct-impact.warn   .ct-impact-value { color: var(--alert-yellow); }
+.ct-impact.safe   { border-top: 2px solid var(--safe-green); }
+.ct-impact.safe   .ct-impact-value { color: var(--safe-green); }
